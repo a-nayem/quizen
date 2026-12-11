@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="emblem_bg_v4" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#151B30" />
+      <stop offset="70%" stop-color="#0E1324" />
+      <stop offset="100%" stop-color="#0B1020" />
+    </radialGradient>
+
+    <!-- Outer Ring Gradient -->
+    <linearGradient id="ring_grad_v4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8EA7FF" />
+      <stop offset="50%" stop-color="#6C8CFF" />
+      <stop offset="100%" stop-color="#3B5BDB" />
+    </linearGradient>
+
+    <!-- Frame Bars Bevel Fill & Highlight -->
+    <linearGradient id="frame_bevel_v4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#283256" />
+      <stop offset="50%" stop-color="#1E2640" />
+      <stop offset="100%" stop-color="#141A2D" />
+    </linearGradient>
+
+    <linearGradient id="highlight_edge_v4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E0E7FF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#C9D1EE" stop-opacity="0.4" />
+    </linearGradient>
+
+    <!-- Lightning Bolt Gradients & Glow -->
+    <linearGradient id="bolt_grad_v4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3B0" />
+      <stop offset="25%" stop-color="#FDE047" />
+      <stop offset="75%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <filter id="bolt_glow_v4" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="16" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="ambient_core_v4" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24" result="ambient_blur" />
+    </filter>
+
+    <!-- Pill Drop Shadow for crisp separation -->
+    <filter id="pill_shadow_v4" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000000" flood-opacity="0.75" />
+    </filter>
+  </defs>
+
+  <!-- Base Badge Disc (Android Adaptive Master Squircle) -->
+  <rect width="512" height="512" rx="112" fill="url(#emblem_bg_v4)" />
+  <rect width="508" height="508" x="2" y="2" rx="110" fill="none" stroke="#6C8CFF" stroke-width="1.5" stroke-opacity="0.25" />
+
+  <!-- Ambient Glow Behind Bolt Core -->
+  <circle cx="256" cy="275" r="90" fill="#FBBF24" fill-opacity="0.15" filter="url(#ambient_core_v4)" />
+  <circle cx="256" cy="256" r="140" fill="#6C8CFF" fill-opacity="0.08" filter="url(#ambient_core_v4)" />
+
+  <!-- 1. LAYER: RING (Concentric Coin / Seal Border) -->
+  <g id="ring">
+    <circle cx="256" cy="256" r="236" fill="none" stroke="url(#ring_grad_v4)" stroke-width="2.5" stroke-dasharray="14 4" stroke-opacity="0.45" />
+    <circle cx="256" cy="256" r="226" fill="none" stroke="url(#ring_grad_v4)" stroke-width="4.5" />
+    <circle cx="256" cy="256" r="217" fill="none" stroke="#6C8CFF" stroke-width="1.5" stroke-opacity="0.4" />
+    <circle cx="256" cy="256" r="150" fill="none" stroke="#6C8CFF" stroke-width="1.5" stroke-opacity="0.25" stroke-dasharray="3 7" />
+  </g>
+
+  <!-- 2. LAYER: CENTRAL FRAME (Open Hexagonal Beveled Knowledge Container with bottom gap) -->
+  <g id="frame">
+    <!-- Drop Shadow for Frame -->
+    <path d="M195 142 L256 107 L317 142 L360 216 L360 302 L317 376 L288 359 L332 292 L332 226 L298 168 L256 144 L214 168 L180 226 L180 292 L224 359 L195 376 L152 302 L152 216 Z" fill="#070A14" opacity="0.6" transform="translate(0, 6)" />
+
+    <!-- Top-Left Segment -->
+    <path d="M256 122 L172 170 L172 278 L196 264 L196 184 L256 150 Z" fill="url(#frame_bevel_v4)" stroke="#2D3A63" stroke-width="1.5" />
+    <!-- Top-Right Segment -->
+    <path d="M256 122 L340 170 L340 278 L316 264 L316 184 L256 150 Z" fill="url(#frame_bevel_v4)" stroke="#2D3A63" stroke-width="1.5" />
+    <!-- Bottom Prongs -->
+    <path d="M172 294 L172 328 L220 356 L234 332 L200 312 L196 294 Z" fill="url(#frame_bevel_v4)" stroke="#2D3A63" stroke-width="1.5" />
+    <path d="M340 294 L340 328 L292 356 L278 332 L312 312 L316 294 Z" fill="url(#frame_bevel_v4)" stroke="#2D3A63" stroke-width="1.5" />
+
+    <!-- Keystone & Highlight Ribbons -->
+    <polygon points="256,122 268,129 256,136 244,129" fill="#E0E7FF" opacity="0.8" />
+    <path d="M256 150 L316 184 L316 264" fill="none" stroke="url(#highlight_edge_v4)" stroke-width="2" stroke-linecap="round" />
+    <path d="M256 150 L196 184 L196 264" fill="none" stroke="url(#highlight_edge_v4)" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- 3. LAYER: GLYPH RING (9 Disciplines, with Self-Control positioned cleanly clear of the lightning bolt strike) -->
+  <g id="glyphs">
+    <!-- 1. DATA STRUCTURES (0° Top): Node-and-link tree (#4ADE80) at (256, 73) -->
+    <g transform="translate(256, 73)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#4ADE80" stroke-width="2" />
+      <circle cx="0" cy="-7" r="3.5" fill="#4ADE80" />
+      <circle cx="-6" cy="6" r="3" fill="#4ADE80" />
+      <circle cx="6" cy="6" r="3" fill="#4ADE80" />
+      <line x1="0" y1="-4" x2="-5" y2="4" stroke="#F5F7FF" stroke-width="1.7" stroke-linecap="round" />
+      <line x1="0" y1="-4" x2="5" y2="4" stroke="#F5F7FF" stroke-width="1.7" stroke-linecap="round" />
+    </g>
+
+    <!-- 2. ALGORITHMS (40°): Flowchart (#38BDF8) at (373, 115) -->
+    <g transform="translate(373, 115)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#38BDF8" stroke-width="2" />
+      <rect x="-9" y="-8" width="7" height="6" rx="1.5" fill="none" stroke="#F5F7FF" stroke-width="1.6" />
+      <rect x="2" y="2" width="7" height="6" rx="1.5" fill="#38BDF8" />
+      <path d="M-2 -5 L5 -5 L5 0" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round" />
+      <polyline points="2,-1 5,2 8,-1" fill="none" stroke="#38BDF8" stroke-width="1.3" />
+    </g>
+
+    <!-- 3. DATABASE (80°): Stacked Cylinder (#F59E0B) at (436, 224) -->
+    <g transform="translate(436, 224)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#F59E0B" stroke-width="2" />
+      <ellipse cx="0" cy="-6" rx="8" ry="3" fill="#F59E0B" />
+      <path d="M-8 -6 L-8 6 C-8 8.5 8 8.5 8 6 L8 -6" fill="none" stroke="#F5F7FF" stroke-width="1.6" />
+      <path d="M-8 0 C-8 2.5 8 2.5 8 0" fill="none" stroke="#F59E0B" stroke-width="1.5" />
+    </g>
+
+    <!-- 4. AI & ML (120°): Neural cluster (#A78BFA) at (414, 347) -->
+    <g transform="translate(414, 347)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#A78BFA" stroke-width="2" />
+      <circle cx="0" cy="0" r="4" fill="#A78BFA" />
+      <circle cx="-7" cy="-5" r="2.5" fill="#F5F7FF" />
+      <circle cx="7" cy="-5" r="2.5" fill="#F5F7FF" />
+      <circle cx="0" cy="7" r="2.5" fill="#F5F7FF" />
+      <line x1="0" y1="0" x2="-6" y2="-4" stroke="#A78BFA" stroke-width="1.4" />
+      <line x1="0" y1="0" x2="6" y2="-4" stroke="#A78BFA" stroke-width="1.4" />
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#A78BFA" stroke-width="1.4" />
+    </g>
+
+    <!-- 5. NEGOTIATION (160°): Clasped hands (#F472B6) at (324, 432) -->
+    <g transform="translate(324, 432)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#F472B6" stroke-width="2" />
+      <path d="M-8 -2 L-4 2 L0 -2 L4 2 L8 -2" fill="none" stroke="#F5F7FF" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M-6 4 L0 7 L6 4" fill="none" stroke="#F472B6" stroke-width="1.6" stroke-linecap="round" />
+      <circle cx="0" cy="-6" r="2" fill="#F472B6" />
+    </g>
+
+    <!-- 6. SELF-CONTROL: Reddish/coral shield (#FB7185) adjusted slightly right to (172, 432) to completely eliminate overlap with the lightning bolt tail at x=218 -->
+    <g transform="translate(172, 432)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#FB7185" stroke-width="2" />
+      <path d="M0 -8 L7 -4 L7 2 C7 6.5 0 9 0 9 C0 9 -7 6.5 -7 2 L-7 -4 Z" fill="none" stroke="#FB7185" stroke-width="1.6" />
+      <circle cx="0" cy="0" r="2.5" fill="#F5F7FF" />
+    </g>
+
+    <!-- 7. PHILOSOPHY (240°): Mind pillar / open book (#2DD4BF) at (97, 347) -->
+    <g transform="translate(97, 347)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#2DD4BF" stroke-width="2" />
+      <path d="M-8 4 C-4 2 0 4 0 7 C0 4 4 2 8 4 L8 -4 C4 -6 0 -4 0 -4 C0 -4 -4 -6 -8 -4 Z" fill="none" stroke="#F5F7FF" stroke-width="1.6" />
+      <line x1="0" y1="-4" x2="0" y2="7" stroke="#2DD4BF" stroke-width="1.6" />
+    </g>
+
+    <!-- 8. PSYCHOLOGY (280°): Cognitive brain (#FACC15) at (75, 224) -->
+    <g transform="translate(75, 224)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#FACC15" stroke-width="2" />
+      <path d="M-2 -7 C-6 -7 -8 -4 -8 0 C-8 4 -5 7 -2 7" fill="none" stroke="#F5F7FF" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M2 -7 C6 -7 8 -4 8 0 C8 4 5 7 2 7" fill="none" stroke="#F5F7FF" stroke-width="1.6" stroke-linecap="round" />
+      <path d="M-2 -2 C-4 -2 -5 0 -5 1" fill="none" stroke="#FACC15" stroke-width="1.4" />
+      <path d="M2 -2 C4 -2 5 0 5 1" fill="none" stroke="#FACC15" stroke-width="1.4" />
+      <circle cx="0" cy="0" r="1.8" fill="#FACC15" />
+    </g>
+
+    <!-- 9. MATHEMATICS (320°): Sigma notation (#6C8CFF) at (138, 115) -->
+    <g transform="translate(138, 115)">
+      <circle cx="0" cy="0" r="18" fill="#151B30" stroke="#6C8CFF" stroke-width="2" />
+      <path d="M5 -6 L-4 -6 L1 0 L-4 6 L5 6" fill="none" stroke="#F5F7FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="5" cy="0" r="1.5" fill="#6C8CFF" />
+    </g>
+  </g>
+
+  <!-- 4. LAYER: LIGHTNING BOLT (The Dominant Electric Core) -->
+  <g id="bolt" filter="url(#bolt_glow_v4)">
+    <!-- Outer Flash Flare Rim -->
+    <polygon points="266,138 298,88 274,212 334,212 216,428 244,268 196,268" fill="#FEF08A" opacity="0.35" transform="scale(1.04) translate(-10, -8)" />
+    
+    <!-- Core Primary Bolt -->
+    <polygon points="266,142 294,96 272,216 330,216 218,418 244,264 198,264" fill="url(#bolt_grad_v4)" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter" />
+
+    <!-- Sharp Internal Kinetic Facet Line -->
+    <polyline points="292,100 273,217 245,265 220,414" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+
+    <!-- Terminal Spark Star Burst at Bolt Strike Point (x=218, y=418) -->
+    <circle cx="218" cy="418" r="5" fill="#FFFBEB" />
+    <line x1="218" y1="408" x2="218" y2="428" stroke="#FDE047" stroke-width="2" stroke-linecap="round" />
+    <line x1="208" y1="418" x2="228" y2="418" stroke="#FDE047" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- 5. LAYER: REFINED BALANCED INSIGNIA CAPSULES -->
+  
+  <!-- Left Capsule: "9 DISCIPLINES" -->
+  <g id="capsule-left" transform="translate(135, 284)" filter="url(#pill_shadow_v4)">
+    <rect x="-59" y="-14" width="118" height="28" rx="14" fill="#0C101F" stroke="#6C8CFF" stroke-width="1.75" stroke-opacity="0.8" />
+    <rect x="-57" y="-12" width="114" height="24" rx="12" fill="#18203B" fill-opacity="0.95" />
+    <circle cx="-46" cy="0" r="3" fill="#6C8CFF" />
+    <text x="6" y="3.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" letter-spacing="1" fill="#F5F7FF">9 DISCIPLINES</text>
+  </g>
+
+  <!-- Right Capsule: "ONE SPARK" -->
+  <g id="capsule-right" transform="translate(377, 284)" filter="url(#pill_shadow_v4)">
+    <rect x="-51" y="-14" width="102" height="28" rx="14" fill="#0C101F" stroke="#FBBF24" stroke-width="1.75" stroke-opacity="0.8" />
+    <rect x="-49" y="-12" width="98" height="24" rx="12" fill="#241E12" fill-opacity="0.95" />
+    <circle cx="38" cy="0" r="3" fill="#FDE047" />
+    <text x="-6" y="3.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="800" letter-spacing="1" fill="#FDE047">ONE SPARK</text>
+  </g>
+</svg>
